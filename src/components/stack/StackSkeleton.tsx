@@ -6,10 +6,10 @@ const CATEGORY_COUNTS = [6, 4, 2, 4, 5];
 export function StackPillsSkeleton() {
     return (
         <div className="flex flex-wrap gap-2">
-            {TEASER_WIDTHS.map((width) => (
+            {TEASER_WIDTHS.map((width, pill) => (
                 <Skeleton
-                    key={width}
-                    className={`h-[27px] rounded-md border border-(--glass-border) bg-(--glass-bg) ${width}`}
+                    key={pill}
+                    className={`h-[27px] max-w-full rounded-md border border-(--glass-border) bg-(--glass-bg) ${width}`}
                 />
             ))}
         </div>

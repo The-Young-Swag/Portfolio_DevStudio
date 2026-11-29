@@ -4,9 +4,9 @@ export function GitHubActivitySkeleton() {
     return (
         <div className="mt-8">
             <div className="flex flex-wrap items-center gap-2">
-                {["w-32", "w-16", "w-16"].map((width) => (
+                {["w-32", "w-16", "w-16"].map((width, pill) => (
                     <Skeleton
-                        key={width}
+                        key={pill}
                         className={`h-[30px] rounded-full border border-(--glass-border) bg-(--glass-bg) ${width}`}
                     />
                 ))}
