@@ -1,7 +1,11 @@
 import { NavLink } from "react-router";
 import { navigation } from "@/constants/navigation";
 
-export function NavigationList() {
+type NavigationListProps = {
+    onNavigate?: () => void;
+};
+
+export function NavigationList({ onNavigate }: NavigationListProps) {
     return (
         <>
 <p
@@ -27,6 +31,7 @@ export function NavigationList() {
                         <NavLink
                             key={item.id}
                             to={item.href}
+                            onClick={onNavigate}
                             end={item.href === "/"}
                             className={({ isActive }) => `
                                 flex

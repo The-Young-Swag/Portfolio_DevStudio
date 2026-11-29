@@ -32,8 +32,8 @@ export function PortfolioLayout() {
                             : "min-w-0 lg:ml-82 lg:mr-70"
                     }
                 >
-                    {/* Clearance for the fixed mobile bar */}
-                    <div className="h-[80px] lg:hidden" aria-hidden="true" />
+                    {/* Clearance for the fixed mobile menu trigger */}
+                    <div className="h-[72px] lg:hidden" aria-hidden="true" />
 
                     <Outlet />
                 </main>

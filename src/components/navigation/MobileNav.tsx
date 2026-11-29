@@ -1,6 +1,5 @@
-import { Menu, X } from "lucide-react";
+import { ChevronRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router";
 
 import { useTheme } from "@/context/theme";
 import { useFocusTrap } from "@/components/ui/useFocusTrap";
@@ -10,17 +9,7 @@ import { NavigationList } from "./NavigationList";
 export function MobileNav() {
     const [open, setOpen] = useState(false);
     const { theme, toggleTheme } = useTheme();
-    const location = useLocation();
-    const [previousPath, setPreviousPath] = useState(
-        location.pathname,
-    );
-
     const trapRef = useFocusTrap<HTMLDivElement>(open);
-
-    if (location.pathname !== previousPath) {
-        setPreviousPath(location.pathname);
-        setOpen(false);
-    }
 
     useEffect(() => {
         if (!open) {
@@ -56,75 +45,41 @@ export function MobileNav() {
 
     return (
         <>
-            {/* Top bar */}
-            <div className="fixed left-[max(1rem,env(safe-area-inset-left))] right-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,env(safe-area-inset-top))] z-50 lg:hidden">
-                <div
+            {!open && (
+                <button
+                    type="button"
+                    aria-label="Open menu"
+                    aria-controls="mobile-menu"
+                    onClick={() => setOpen(true)}
                     className="
+                        fixed
+                        left-[max(0.75rem,env(safe-area-inset-left))]
+                        top-[max(0.75rem,env(safe-area-inset-top))]
+                        z-50
                         flex
+                        h-11
+                        w-11
                         items-center
-                        justify-between
-                        rounded-[22px]
+                        justify-center
+                        rounded-xl
                         border
-                        border-white/70
-                        bg-white/55
-                        px-4
-                        py-3
-                        shadow-[0_12px_40px_rgba(31,38,135,0.10)]
+                        border-(--glass-border)
+                        bg-(--glass-bg-strong)
+                        text-(--ink)
+                        shadow-lg
                         backdrop-blur-xl
-                        backdrop-saturate-160
-
-                        dark:border-white/15
-                        dark:bg-black/25
-                        dark:shadow-[0_12px_40px_rgba(0,0,0,0.28)]
+                        transition-colors
+                        duration-150
+                        hover:text-(--accent-strong)
+                        focus-visible:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-(--accent-strong)
+                        lg:hidden
                     "
                 >
-                    <Link
-                        to="/"
-                        onClick={() => setOpen(false)}
-                        className="
-                            font-mono
-                            text-[12px]
-                            font-medium
-                            uppercase
-                            tracking-[0.14em]
-                            text-(--ink)
-                        "
-                    >
-                        Portfolio
-                    </Link>
-
-                    <button
-                        type="button"
-                        aria-label={
-                            open ? "Close menu" : "Open menu"
-                        }
-                        aria-expanded={open}
-                        aria-controls="mobile-menu"
-                        onClick={() => setOpen((value) => !value)}
-                        className="
-                            flex
-                            h-11
-                            w-11
-                            items-center
-                            justify-center
-                            rounded-xl
-                            text-(--ink)
-                            transition-colors
-                            duration-150
-                            hover:bg-(--glass-bg)
-                            focus-visible:outline-none
-                            focus-visible:ring-2
-                            focus-visible:ring-(--accent-strong)
-                        "
-                    >
-                        {open ? (
-                            <X size={18} strokeWidth={2} />
-                        ) : (
-                            <Menu size={18} strokeWidth={2} />
-                        )}
-                    </button>
-                </div>
-            </div>
+                    <ChevronRight size={18} strokeWidth={2} />
+                </button>
+            )}
 
             {/* Dimming scrim (no blur, so the page behind never smears) */}
             {open && (
@@ -213,7 +168,7 @@ export function MobileNav() {
 
                     <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
                         <nav aria-label="Primary navigation">
-                            <NavigationList />
+                            <NavigationList onNavigate={() => setOpen(false)} />
                         </nav>
 
                         <ConnectList />
