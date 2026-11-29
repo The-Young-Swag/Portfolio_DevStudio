@@ -71,7 +71,7 @@ export function Footer() {
                         gap-4
                     "
                 >
-<p
+                <p
                             className="
                                 flex
                                 items-center
@@ -81,13 +81,14 @@ export function Footer() {
                                 text-(--graphite-soft)
                             "
                         >
-                            <span
+                            <button
+                                type="button"
                                 onClick={handleCopyrightTap}
                                 className="inline-flex min-h-[44px] min-w-[44px] select-none items-center justify-center touch-manipulation"
                                 style={{ WebkitTouchCallout: "none" }}
                             >
                                 © {year}
-                            </span>
+                            </button>
 
                             <span
                                 aria-hidden="true"
@@ -104,11 +105,9 @@ export function Footer() {
                             </span>
 
                             {isPending ? (
-                                <Skeleton className="h-4 w-40" />
+                                <Skeleton className="h-4 w-40 max-w-full" />
                             ) : (
-                                <>
-                                    {profile.name} — {note}
-                                </>
+                                `${profile.name} — ${note}`
                             )}
                         </p>
 

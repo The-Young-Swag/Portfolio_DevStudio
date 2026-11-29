@@ -9,7 +9,7 @@ export function ConnectList() {
 
     return (
         <div className="mt-6">
-<p
+            <p
                     className="
                         px-3
                         pb-3
@@ -25,9 +25,7 @@ export function ConnectList() {
 
             <div className="space-y-0.5">
                 {isProfilePending || areLinksPending ? (
-                    <div role="status">
-                        <span className="sr-only">Loading links...</span>
-
+                    <div>
                         {[0, 1, 2].map((link) => (
                             <div
                                 key={link}
@@ -45,18 +43,10 @@ export function ConnectList() {
 
                         return (
                             <a
-                                key={item.label}
+                                key={item.id}
                                 href={isEmail ? `mailto:${profile.email}` : item.href}
-                                target={
-                                    isEmail
-                                        ? undefined
-                                        : "_blank"
-                                }
-                                rel={
-                                    isEmail
-                                        ? undefined
-                                        : "noreferrer"
-                                }
+                                target={isEmail ? undefined : "_blank"}
+                                rel={isEmail ? undefined : "noreferrer"}
                                 className="
                                 flex
                                 items-center

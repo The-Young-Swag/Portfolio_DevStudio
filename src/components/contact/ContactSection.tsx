@@ -40,18 +40,15 @@ function ContactSkeleton() {
                         <Skeleton className="h-[25px] w-56" />
 
                         <div className="mt-2 space-y-2">
-                            {[0, 1, 2].map((line) => (
-                                <Skeleton key={line} className="h-7 w-full" />
-                            ))}
+                            <Skeleton className="h-7 w-full" />
+                            <Skeleton className="h-7 w-4/5" />
                         </div>
                     </div>
 
                     <Skeleton className="h-11 w-36 rounded-lg" />
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-6" role="status">
-                    <span className="sr-only">Loading links...</span>
-
+                <div className="mt-4 flex flex-wrap gap-6">
                     <Skeleton className="h-11 w-24" />
                     <Skeleton className="h-11 w-24" />
                 </div>
@@ -146,26 +143,26 @@ export function ContactSection() {
                 <div className="mt-4 flex flex-wrap gap-6 font-mono text-[12px]">
                     {socialLinks
                         .filter(({ icon }) => icon !== "email")
-                        .map(({ label, href, icon }) => {
+                        .map(({ id, label, href, icon }) => {
                             const Icon = resolveSocialIcon(icon);
 
                             return (
-                            <a
-                                key={label}
-                                href={href}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="
-                                    inline-flex
-                                    min-h-[44px]
-                                    items-center
-                                    gap-1.5
-                                    text-(--graphite)
-                                    transition-colors
-                                    duration-150
-                                    hover:text-(--accent-strong)
-                                "
-                            >
+                                <a
+                                    key={id}
+                                    href={href}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="
+                                        inline-flex
+                                        min-h-[44px]
+                                        items-center
+                                        gap-1.5
+                                        text-(--graphite)
+                                        transition-colors
+                                        duration-150
+                                        hover:text-(--accent-strong)
+                                    "
+                                >
                                     <Icon size={13} strokeWidth={1.75} />
                                     {label}
                                     <ArrowUpRight size={12} strokeWidth={1.75} />
