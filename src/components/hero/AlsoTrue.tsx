@@ -53,6 +53,10 @@ export function AlsoTrue() {
                                 font-mono
                                 text-[12.5px]
                                 text-(--graphite)
+                                max-sm:gap-1.5
+                                max-sm:px-2
+                                max-sm:py-1
+                                max-sm:text-[10.5px]
                                 shadow-[0_6px_20px_rgba(31,38,135,0.06)]
                                 backdrop-blur-md
                                 backdrop-saturate-140
@@ -67,6 +71,8 @@ export function AlsoTrue() {
                                 strokeWidth={1.8}
                                 className="
                                     shrink-0
+                                    max-sm:h-3
+                                    max-sm:w-3
                                     text-(--graphite)
                                     transition-colors
                                     duration-150

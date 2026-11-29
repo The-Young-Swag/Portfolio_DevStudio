@@ -21,10 +21,11 @@ export function StatItem({
                 group
                 px-4
                 py-5
+                max-sm:px-2
+                max-sm:py-3
                 sm:px-4
             "
         >
-            {/* Label */}
             <p
                 className="
                     flex
@@ -38,24 +39,28 @@ export function StatItem({
                     transition-colors
                     duration-150
                     group-hover:text-(--accent-strong)
+                    max-sm:gap-1
+                    max-sm:text-[9px]
+                    max-sm:tracking-[0.02em]
                 "
             >
                 <Icon
-                        size={15}
-                        strokeWidth={1.8}
-                        className="
-                            shrink-0
-                            text-(--graphite)
+                    size={15}
+                    strokeWidth={1.8}
+                    className="
+                        shrink-0
+                        text-(--graphite)
                         transition-colors
                         duration-150
                         group-hover:text-(--accent-strong)
+                        max-sm:h-3
+                        max-sm:w-3
                     "
                 />
 
                 <span className="min-w-0 truncate">{label}</span>
             </p>
 
-            {/* Value */}
             <p
                 className={`
                     mt-2
@@ -68,6 +73,9 @@ export function StatItem({
                     sm:text-[27px]
                     transition-colors
                     duration-150
+                    max-sm:mt-1.5
+                    max-sm:gap-1
+                    max-sm:text-[19px]
                     ${
                         isCoffeeStat
                             ? "text-(--accent-strong) group-hover:text-(--ink)"
@@ -76,6 +84,7 @@ export function StatItem({
                 `}
             >
                 <span className="min-w-0 truncate">{value}</span>
+
                 {suffix && (
                     <span
                         className="
@@ -83,6 +92,7 @@ export function StatItem({
                             text-[19px]
                             font-normal
                             text-(--accent-strong)
+                            max-sm:text-[13px]
                         "
                     >
                         {suffix}

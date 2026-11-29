@@ -17,7 +17,20 @@ export function YearSelector({
     onPeriodChange,
 }: YearSelectorProps) {
     return (
-        <div className="flex flex-wrap items-center gap-2 max-sm:gap-1.5">
+        <div
+            className="
+                flex
+                flex-nowrap
+                items-center
+                gap-1.5
+                overflow-x-auto
+                pb-1
+                sm:flex-wrap
+                sm:gap-2
+                sm:overflow-visible
+                sm:pb-0
+            "
+        >
             {periods.map((period) => {
                 const isSelected =
                     selectedPeriod === period.id;
@@ -33,6 +46,7 @@ export function YearSelector({
                             rounded-full
                             border
                             min-h-11
+                            shrink-0
                             px-3.5
                             py-1.5
                             font-mono

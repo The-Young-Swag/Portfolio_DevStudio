@@ -37,12 +37,12 @@ export function HeroStatsSkeleton({ count = 2 }: { count?: number }) {
             {Array.from({ length: count }, (_, stat) => (
                 <div
                     key={stat}
-                    className={`px-4 py-5 sm:px-4 ${
+                    className={`px-4 py-5 max-sm:px-2 max-sm:py-3 sm:px-4 ${
                         stat < count - 1 ? "border-r hairline" : ""
                     }`}
                 >
-                    <Skeleton className="h-4 w-20 max-w-full" />
-                    <Skeleton className="mt-2 h-6 w-12" />
+                    <Skeleton className="h-4 w-20 max-w-full max-sm:h-3" />
+                    <Skeleton className="mt-2 h-6 w-12 max-sm:mt-1.5 max-sm:h-5" />
                 </div>
             ))}
         </div>
@@ -55,9 +55,9 @@ export function AlsoTrueSkeleton() {
             <Skeleton className="mb-3 h-4 w-20" />
 
             <div className="flex flex-wrap gap-2.5">
-                {["w-40", "w-48", "w-36"].map((width) => (
+                {["w-40", "w-48", "w-36"].map((width, pill) => (
                     <Skeleton
-                        key={width}
+                        key={pill}
                         className={`h-8 max-w-full rounded-xl border border-(--glass-border) bg-(--glass-bg) ${width}`}
                     />
                 ))}
