@@ -4,12 +4,7 @@ const BULLET_COUNTS = [3, 2, 2];
 
 export function ExperienceListSkeleton() {
     return (
-        <div
-            className="relative space-y-8 pl-6 sm:space-y-10"
-            role="status"
-        >
-            <span className="sr-only">Loading experience...</span>
-
+        <div className="relative space-y-8 pl-6 sm:space-y-10">
             <span
                 aria-hidden="true"
                 className="absolute bottom-1 left-[3px] top-1 w-px bg-(--line)"

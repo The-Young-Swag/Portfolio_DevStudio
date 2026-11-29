@@ -2,9 +2,7 @@ import { Skeleton } from "@/components/ui";
 
 export function GitHubActivitySkeleton() {
     return (
-        <div className="mt-8" role="status">
-            <span className="sr-only">Loading GitHub activity...</span>
-
+        <div className="mt-8">
             <div className="flex flex-wrap items-center gap-2">
                 {["w-32", "w-16", "w-16"].map((width) => (
                     <Skeleton
@@ -36,9 +34,11 @@ export function GitHubActivitySkeleton() {
                     <Skeleton className="h-[95px] w-full rounded-xl bg-(--glass-bg)" />
                 </div>
 
-                <div className="mt-8 space-y-3 border-t hairline pt-6">
-                    <Skeleton className="h-4 w-64" />
-                    <Skeleton className="h-4 w-56" />
+                <div className="mt-8 space-y-2 border-t hairline pt-6 sm:space-y-3">
+                    <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-4/5" />
+                    <Skeleton className="h-4 w-full sm:hidden" />
+                    <Skeleton className="h-4 w-3/5 sm:hidden" />
                 </div>
             </div>
         </div>

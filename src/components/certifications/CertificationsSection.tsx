@@ -58,7 +58,7 @@ export function CertificationsSection() {
                             what I start.
                         </p>
 
-                        <div className="mt-5 flex gap-3 overflow-hidden">
+                        <div className="mt-5 flex gap-3 overflow-x-auto">
                             {[0, 1, 2].map((course) => (
                                 <div key={course} className="carousel-card">
                                     <CertificationCardSkeleton />

@@ -59,13 +59,12 @@ function PageFallback() {
                 <Skeleton className="h-4 w-48" />
 
                 <div className="mt-6 max-w-3xl">
-                    <Skeleton className="h-[18px] w-56" />
-                    <Skeleton className="mt-5 h-12 w-2/3" />
+                    <Skeleton className="h-4 w-56" />
+                    <Skeleton className="mt-5 h-9 w-2/3" />
 
                     <div className="mt-5 max-w-2xl space-y-3">
-                        {[0, 1, 2].map((line) => (
-                            <Skeleton key={line} className="h-7 w-full" />
-                        ))}
+                        <Skeleton className="h-6 w-full" />
+                        <Skeleton className="h-6 w-4/5" />
                     </div>
                 </div>
             </div>

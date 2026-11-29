@@ -11,7 +11,7 @@ export function Skeleton({ className }: SkeletonProps) {
     return (
         <span
             aria-hidden="true"
-            className={`media-shimmer block rounded-lg ${className ?? ""}`}
+            className={`media-shimmer block max-w-full rounded-lg ${className ?? ""}`}
         />
     );
 }

@@ -32,7 +32,7 @@ export function HeroStats() {
     return (
         <div className="mt-10 border-t hairline">
             {isPending ? (
-                <HeroStatsSkeleton />
+                <HeroStatsSkeleton count={stats.length} />
             ) : (
                 stats.length > 0 && (
                     <div

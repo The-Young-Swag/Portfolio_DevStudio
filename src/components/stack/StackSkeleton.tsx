@@ -5,9 +5,7 @@ const CATEGORY_COUNTS = [6, 4, 2, 4, 5];
 
 export function StackPillsSkeleton() {
     return (
-        <div className="flex flex-wrap gap-2" role="status">
-            <span className="sr-only">Loading stack...</span>
-
+        <div className="flex flex-wrap gap-2">
             {TEASER_WIDTHS.map((width) => (
                 <Skeleton
                     key={width}
@@ -20,9 +18,7 @@ export function StackPillsSkeleton() {
 
 export function StackCategoriesSkeleton() {
     return (
-        <div role="status">
-            <span className="sr-only">Loading stack...</span>
-
+        <div>
             <div className="mt-4 flex items-center gap-1.5">
                 <Skeleton className="h-3 w-3 rounded-sm" />
                 <Skeleton className="h-4 w-12" />
