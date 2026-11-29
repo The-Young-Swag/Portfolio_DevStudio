@@ -41,6 +41,7 @@ export function AlsoTrue() {
                             className="
                                 group
                                 inline-flex
+                                max-w-full
                                 items-center
                                 gap-2
                                 rounded-xl
@@ -65,6 +66,7 @@ export function AlsoTrue() {
                                 size={15}
                                 strokeWidth={1.8}
                                 className="
+                                    shrink-0
                                     text-(--graphite)
                                     transition-colors
                                     duration-150
@@ -72,7 +74,7 @@ export function AlsoTrue() {
                                 "
                             />
 
-                            {text}
+                            <span className="min-w-0 truncate">{text}</span>
                         </span>
                     );
                 })}

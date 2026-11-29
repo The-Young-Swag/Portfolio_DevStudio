@@ -41,17 +41,18 @@ export function StatItem({
                 "
             >
                 <Icon
-                    size={15}
-                    strokeWidth={1.8}
-                    className="
-                        text-(--graphite)
+                        size={15}
+                        strokeWidth={1.8}
+                        className="
+                            shrink-0
+                            text-(--graphite)
                         transition-colors
                         duration-150
                         group-hover:text-(--accent-strong)
                     "
                 />
 
-                <span className="min-w-0 break-words">{label}</span>
+                <span className="min-w-0 truncate">{label}</span>
             </p>
 
             {/* Value */}
@@ -74,10 +75,11 @@ export function StatItem({
                     }
                 `}
             >
-                <span>{value}</span>
+                <span className="min-w-0 truncate">{value}</span>
                 {suffix && (
                     <span
                         className="
+                            shrink-0
                             text-[19px]
                             font-normal
                             text-(--accent-strong)
