@@ -62,7 +62,7 @@ export function ContributionHeatmap({
 
             {/* Heatmap */}
             <div className="mt-8 overflow-x-auto">
-                <div className="flex justify-center">
+                <div className="flex w-max min-w-full justify-center">
                     <div
                         className="
                             flex

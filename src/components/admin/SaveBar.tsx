@@ -19,13 +19,20 @@ export function SaveBar({ open, saving, onSave, onDiscard }: SaveBarProps) {
             className="
                 fixed
                 bottom-[max(1.25rem,env(safe-area-inset-bottom))]
-                left-1/2
+                left-2
+                right-2
                 z-[60]
                 flex
-                -translate-x-1/2
+                flex-wrap
                 items-center
-                gap-3
-                whitespace-nowrap
+                justify-end
+                gap-2
+                sm:left-1/2
+                sm:right-auto
+                sm:-translate-x-1/2
+                sm:flex-nowrap
+                sm:gap-3
+                sm:whitespace-nowrap
                 rounded-2xl
                 border
                 border-(--glass-border)

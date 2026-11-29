@@ -701,7 +701,7 @@ export function ProjectsManager({ token, onUnauthorized, onDirtyChange }: Projec
 
     function editorFooter(id: number | "new") {
         return (
-            <div className="mt-5 flex items-center gap-2.5 border-t border-(--line) pt-4">
+            <div className="mt-5 flex flex-wrap items-center justify-end gap-2.5 border-t border-(--line) pt-4">
                 <PrimaryButton type="submit" form="project-editor" disabled={isSaving}>
                     {isSaving ? "Saving…" : "Save & publish"}
                 </PrimaryButton>

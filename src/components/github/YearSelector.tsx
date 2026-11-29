@@ -32,9 +32,11 @@ export function YearSelector({
                         className={`
                             rounded-full
                             border
+                            min-h-11
                             px-3.5
                             py-1.5
                             font-mono
+                            sm:min-h-0
                             text-[11px]
                             backdrop-blur-md
                             backdrop-saturate-140

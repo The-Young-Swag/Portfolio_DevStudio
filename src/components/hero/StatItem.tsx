@@ -51,7 +51,7 @@ export function StatItem({
                     "
                 />
 
-                {label}
+                <span className="min-w-0 break-words">{label}</span>
             </p>
 
             {/* Value */}

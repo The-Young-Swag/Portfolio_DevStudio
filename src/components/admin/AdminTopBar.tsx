@@ -10,19 +10,20 @@ export function AdminTopBar({ onSignOut }: { onSignOut: () => void }) {
                 z-30
                 flex
                 items-center
-                gap-3
+                gap-2
                 border-b
                 border-(--line)
                 bg-(--paper)/80
-                px-4
+                px-2
                 py-3
                 backdrop-blur-xl
+                sm:gap-3
                 sm:px-6
             "
         >
             <p
                 className="
-                    inline-flex
+                    hidden
                     items-center
                     gap-2
                     rounded-full
@@ -32,6 +33,7 @@ export function AdminTopBar({ onSignOut }: { onSignOut: () => void }) {
                     font-mono
                     text-[11px]
                     text-(--accent-strong)
+                    sm:inline-flex
                 "
             >
                 <span
