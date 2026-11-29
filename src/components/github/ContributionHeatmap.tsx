@@ -68,8 +68,6 @@ export function ContributionHeatmap({
                             flex
                             gap-0.75
                             px-2
-                            max-sm:gap-0.5
-                            max-sm:px-0
                         "
                         role="grid"
                         aria-label="GitHub contribution activity"
@@ -77,7 +75,7 @@ export function ContributionHeatmap({
                     {calendar.weeks.map((week: Week, weekIndex: number) => (
                         <div
                             key={weekIndex}
-                            className="flex flex-col gap-0.75 max-sm:gap-0.5"
+                            className="flex flex-col gap-0.75"
                         >
                             {week.days.map((day: Day) => (
                                 <div
@@ -90,9 +88,6 @@ export function ContributionHeatmap({
                                         w-2.75
                                         shrink-0
                                         rounded-sm
-                                        max-sm:h-4
-                                        max-sm:w-3
-                                        max-sm:rounded-[3px]
                                         ${CONTRIBUTION_LEVEL_CLASSES[day.level]}
                                     `}
                                 />

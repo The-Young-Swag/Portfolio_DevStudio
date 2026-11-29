@@ -58,7 +58,7 @@ export function StatItem({
                     "
                 />
 
-                <span className="min-w-0 truncate">{label}</span>
+                <span className="min-w-0 max-sm:line-clamp-2 sm:truncate">{label}</span>
             </p>
 
             <p
