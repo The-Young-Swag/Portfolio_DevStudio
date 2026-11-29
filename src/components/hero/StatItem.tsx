@@ -75,7 +75,7 @@ export function StatItem({
                     duration-150
                     max-sm:mt-1.5
                     max-sm:gap-1
-                    max-sm:text-[19px]
+                    max-sm:text-[15px]
                     ${
                         isCoffeeStat
                             ? "text-(--accent-strong) group-hover:text-(--ink)"
@@ -92,7 +92,7 @@ export function StatItem({
                             text-[19px]
                             font-normal
                             text-(--accent-strong)
-                            max-sm:text-[13px]
+                            max-sm:text-[11px]
                         "
                     >
                         {suffix}

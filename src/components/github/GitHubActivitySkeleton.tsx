@@ -31,7 +31,7 @@ export function GitHubActivitySkeleton() {
                 </div>
 
                 <div className="mt-8 overflow-hidden rounded-xl">
-                    <Skeleton className="h-[95px] w-full max-w-full rounded-xl bg-(--glass-bg) max-sm:h-12" />
+                    <Skeleton className="h-[95px] w-full max-w-full rounded-xl bg-(--glass-bg) max-sm:h-32" />
                 </div>
 
                 <div className="mt-8 space-y-2 border-t hairline pt-6 sm:space-y-3">

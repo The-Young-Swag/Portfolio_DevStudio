@@ -62,13 +62,13 @@ export function ContributionHeatmap({
 
             {/* Heatmap */}
             <div className="mt-8 overflow-x-auto">
-                <div className="flex w-max min-w-full justify-center">
+                <div className="flex w-max min-w-full justify-center max-sm:justify-start">
                     <div
                         className="
                             flex
                             gap-0.75
                             px-2
-                            max-sm:gap-px
+                            max-sm:gap-0.5
                             max-sm:px-0
                         "
                         role="grid"
@@ -77,7 +77,7 @@ export function ContributionHeatmap({
                     {calendar.weeks.map((week: Week, weekIndex: number) => (
                         <div
                             key={weekIndex}
-                            className="flex flex-col gap-0.75 max-sm:gap-px"
+                            className="flex flex-col gap-0.75 max-sm:gap-0.5"
                         >
                             {week.days.map((day: Day) => (
                                 <div
@@ -90,9 +90,9 @@ export function ContributionHeatmap({
                                         w-2.75
                                         shrink-0
                                         rounded-sm
-                                        max-sm:h-1.5
-                                        max-sm:w-1
-                                        max-sm:rounded-[1px]
+                                        max-sm:h-4
+                                        max-sm:w-3
+                                        max-sm:rounded-[3px]
                                         ${CONTRIBUTION_LEVEL_CLASSES[day.level]}
                                     `}
                                 />
@@ -110,6 +110,8 @@ export function ContributionHeatmap({
                     border-t
                     hairline
                     pt-6
+                    max-sm:mt-6
+                    max-sm:pt-4
                 "
             >
                 <div
@@ -122,9 +124,12 @@ export function ContributionHeatmap({
                         text-(--graphite)
                         sm:flex-row
                         sm:gap-12
+                        max-sm:gap-1.5
+                        max-sm:text-[9px]
+                        max-sm:leading-snug
                     "
                 >
-                    <p>
+                    <p className="max-sm:truncate">
                         Most active:{" "}
                         <span className="text-(--ink)">
                             {stats.mostActiveDay}, for reasons unclear
@@ -132,7 +137,7 @@ export function ContributionHeatmap({
                         </span>
                     </p>
 
-                    <p>
+                    <p className="max-sm:truncate">
                         Least active:{" "}
                         <span className="text-(--ink)">
                             {stats.leastActiveDay} — touch grass protocol
