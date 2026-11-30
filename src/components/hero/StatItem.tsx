@@ -58,7 +58,7 @@ export function StatItem({
                     "
                 />
 
-                <span className="min-w-0 max-sm:line-clamp-2 sm:truncate">{label}</span>
+                <span className="min-w-0 truncate">{label}</span>
             </p>
 
             <p
@@ -74,6 +74,7 @@ export function StatItem({
                     transition-colors
                     duration-150
                     max-sm:mt-1.5
+                    max-sm:flex-wrap
                     max-sm:gap-1
                     max-sm:text-[15px]
                     ${
@@ -83,7 +84,7 @@ export function StatItem({
                     }
                 `}
             >
-                <span className="min-w-0 truncate">{value}</span>
+                <span className="min-w-0 max-sm:line-clamp-2 sm:truncate">{value}</span>
 
                 {suffix && (
                     <span
